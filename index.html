@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real SmartStay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Pantalla de Login -->
+  <div id="login-screen" class="screen active">
+    <h1>🏨 Real SmartStay</h1>
+    <div class="login-box">
+      <input type="text" id="username" placeholder="Usuario">
+      <input type="password" id="password" placeholder="Contraseña">
+      <button onclick="login()">Iniciar sesión</button>
+    </div>
+  </div>
+
+  <!-- Pantalla principal -->
+  <div id="dashboard" class="screen">
+    <header>
+      <h2>Bienvenido a tu habitación inteligente</h2>
+      <button class="logout" onclick="logout()">Cerrar sesión</button>
+    </header>
+
+    <div class="container">
+      <!-- Controles de habitación -->
+      <section class="card">
+        <h3>Controles de Habitación</h3>
+        <label>
+          💡 Luces:
+          <input type="checkbox" id="lightSwitch" onchange="toggleLight()"> Encender
+        </label>
+        <br><br>
+        <label>
+          🌡️ Temperatura:
+          <input type="range" id="tempControl" min="16" max="30" value="22" oninput="updateTemp(this.value)">
+          <span id="tempValue">22°C</span>
+        </label>
+        <br><br>
+        <label>
+          🪟 Cortinas:
+          <select id="curtainControl" onchange="updateCurtains()">
+            <option value="abiertas">Abiertas</option>
+            <option value="cerradas">Cerradas</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Reservaciones -->
+      <section class="card">
+        <h3>Reservaciones</h3>
+        <label>
+          Tipo de servicio:
+          <select id="serviceType">
+            <option value="restaurante">Restaurante</option>
+            <option value="spa">Spa</option>
+            <option value="transporte">Transporte</option>
+          </select>
+        </label>
+        <br><br>
+        <label>
+          Fecha:
+          <input type="date" id="reservationDate">
+        </label>
+        <br><br>
+        <button onclick="makeReservation()">Reservar</button>
+
+        <ul id="reservationList"></ul>
+      </section>
+    </div>
+
+    <!-- Asistente Virtual -->
+    <div id="chatbot">
+      <div id="chat-header" onclick="toggleChat()">💬 Real AI Concierge</div>
+      <div id="chat-body">
+        <div id="chat-messages">
+          <p class="bot-msg">👋 ¡Hola! Soy tu asistente virtual. ¿En qué puedo ayudarte hoy?</p>
+        </div>
+        <div id="chat-input">
+          <input type="text" id="userInput" placeholder="Escribe tu mensaje..." onkeypress="handleKeyPress(event)">
+          <button onclick="sendMessage()">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
